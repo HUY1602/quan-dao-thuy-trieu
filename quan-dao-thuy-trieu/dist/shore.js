@@ -13,6 +13,7 @@ const shorePier={x:450,y:468,name:"Xuồng ở cầu gỗ"};
 const seaHelp="WASD / ↑↓←→ để chèo · Bấm lên biển để di chuyển";
 const walkHelp="WASD / ↑↓←→ để đi bộ · E để tương tác";
 function enterShore(){
+  if(docked===6&&!bacDeepLow){waitBacCho();return}
   ashore=true;boat.vx=boat.vy=0;shoreBackdrop=null;tracks=[];stepTravel=0;
   Object.assign(walker,{x:450,y:449,heading:-Math.PI/2,moving:false});
   route=[];walkRoute=[];queuedSpot=-1;stopInput();
@@ -25,6 +26,7 @@ function enterShore(){
   if(docked===3)setupShiftingSand();
   if(docked===4)setupPocketIsland();
   if(docked===5)setupSkyIsland();
+  if(docked===6)setupBacCho();
   if(docked===1){
     shoreSpots.push({x:664,y:367,name:"Bà cụ bên bến",icon:"grandmother"});
     shoreSpots.push({x:733,y:316,name:"Ba chiếc chén",icon:"cups"});
@@ -155,12 +157,12 @@ function closeShoreCard(){
   if(!cardOpen)return;
   $("shoreCard").classList.remove("map-puzzle");
   cardOpen=false;$("shoreCard").hidden=true;$("cardChoices").replaceChildren();
-  displayShore();map.focus({preventScroll:true});
+  display();map.focus({preventScroll:true});
 }
 function showCard(title,text,kind){
   cardOpen=true;stopInput();walkRoute=[];queuedSpot=-1;walker.moving=false;
   $("cardTitle").textContent=title;$("cardText").textContent=text;$("cardKind").textContent=kind;
-  $("cardChoices").replaceChildren();$("shoreCard").hidden=false;displayShore();
+  $("cardChoices").replaceChildren();$("shoreCard").hidden=false;display();
   $("closeCard").focus({preventScroll:true});
 }
 function interactShore(){
@@ -171,6 +173,7 @@ function interactShore(){
   if(docked===3){interactSand(i);return}
   if(docked===4){interactPocket(i);return}
   if(docked===5){interactSkyIsland(i);return}
+  if(docked===6){interactBacCho(i);return}
   if(i===4){talkGrandmother();return}
   if(docked===1&&i===5){playBowls();return}
   if(i<2){found.add(i);showCard(p.name,p.text,"Manh mối · "+found.size+"/2");return}
@@ -269,9 +272,9 @@ function drawShore(){
   }
   ctx.restore();
   if(docked===2)drawCaveDetails();
-  const grandmother=docked===1?shoreSpots[4]:null;
+  const grandmother=(docked===1||docked===6&&grandmotherAboard)?shoreSpots[4]:null;
   if(grandmother && walker.y<grandmother.y)paintWalker(ctx,walker.x,walker.y,walker.heading,walker.phase,walker.moving);
-  if(grandmother){paintGrandmother(ctx,grandmother.x,grandmother.y,clock);paintBowlTable(ctx,shoreSpots[5].x,shoreSpots[5].y,clock)}
+  if(grandmother){paintGrandmother(ctx,grandmother.x,grandmother.y,clock);docked===1&&paintBowlTable(ctx,shoreSpots[5].x,shoreSpots[5].y,clock)}
   if(!grandmother || walker.y>=grandmother.y)paintWalker(ctx,walker.x,walker.y,walker.heading,walker.phase,walker.moving);
   if(docked===2&&stoneCarried){
     ctx.fillStyle="#929e92";ctx.strokeStyle="#60756c";ctx.lineWidth=1.5;
@@ -294,6 +297,7 @@ document.getElementById("closeCard").onclick=closeShoreCard;
 
 
 function talkGrandmother(){
+  if(knowsBacCho){inviteGrandmother();return}
   if(solved.has(4)){tellGrandmotherAboutLake();return}
   if(saplingSketched){talkAboutSapling();return}
   if(knowsConChanDai){showConClue();return}

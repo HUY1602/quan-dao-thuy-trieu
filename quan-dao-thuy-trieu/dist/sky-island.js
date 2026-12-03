@@ -114,7 +114,7 @@ function openReflectedChart(){
   };
   save.onclick=()=>{
     knowsBacCho=true;solved.add(5);updateJourneyNotes();closeShoreCard();
-    $("story").textContent="Đã chép dấu bậc thang, vầng trăng và các vạch nước. Hòn Bậc Chờ đã được đánh dấu trong mục Đi tới.";
+    $("story").textContent="Đã chép dấu bậc thang, vầng trăng và các vạch nước. Hãy trở về Bến Một Đốm, cùng bà đọc ba dấu để xác định lúc đảo nổi và đón bà đi cùng.";
   };
   $("cardChoices").append(canvas,select,detail,save);
 }

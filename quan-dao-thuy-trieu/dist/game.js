@@ -94,7 +94,7 @@ function backdrop(){
   }
   return backgrounds[high];
 }
-$("tide").onclick=()=>{high=1-high;if(ashore){closeShoreCard();shoreBackdrop=null}display()};
+$("tide").onclick=()=>{if(docked===6){if(ashore){showCard("Con nước rút sâu","Hai bà cháu tranh thủ quan sát dấu vết trước khi trở lại xuồng.","Hòn Bậc Chờ");return}waitBacCho();return}high=1-high;if(ashore){closeShoreCard();shoreBackdrop=null}display()};
 const controlKeys=["arrowup","arrowdown","arrowleft","arrowright","w","s","a","d"];
 window.addEventListener("keydown",e=>{
   const k=e.key.toLowerCase();
