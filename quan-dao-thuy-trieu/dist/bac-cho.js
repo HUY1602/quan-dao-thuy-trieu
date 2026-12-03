@@ -26,10 +26,11 @@ function interactBacCho(i){
   if(i===4){showCard('Bà nhận ra nét khắc',solved.has(6)?'“Bà cứ nghĩ chị bỏ đi mà chẳng tin đường bà vẽ. Hóa ra chị đã chèo thử trước, rồi để lời nhắn chờ bà đến.”':'“Ngón út chị bà chĩa sang bên như thế này. Cháu tìm giúp bà bản chép và rãnh bậc cuối nhé.”','Hai bà cháu');return}
   if(i<2){foundClues[6].add(i);showCard(shoreSpots[i].name,shoreMysteries[6][i===0?'clue':'inspect'].text,'Dấu vết của chị bà');return}
   if(foundClues[6].size<2){showCard('Hai mốc còn thiếu','Hãy quan sát dấu chân và giấy gói xôi trước khi ghép bản chép vào rãnh.','Rãnh bậc cuối');return}
-  if(solved.has(6)){showCard('Lời nhắn của chị',shoreMysteries[6].ending,'Bí ẩn đã giải');return}
+  if(solved.has(6)){revealSanTrong();return}
   showCard('Ghép đường bà đã vẽ','Chọn mốc để căn bản chép trên giấy gói xôi với rãnh đá.','Đối chiếu dấu vết');
   ['Khớp hai trụ đen với hai chấm khắc ở đầu rãnh','Căn giấy theo mép nước đang rút','Đặt mép giấy theo ngón út'].forEach((label,j)=>bacButton(label,()=>{
     if(j){$('cardText').textContent='Mép nước thay đổi. Hai trụ đen là cặp mốc cố định trên cả hai bản vẽ.';return}
     solved.add(6);showCard('Chị đã tin con đường của em','Đường chì nối khít rãnh đá, lộ dòng chữ: “Em tìm được lối qua cồn. Chị chèo thử rồi.” Bà chạm tay lên nét khắc: “Đây là đường bà vẽ hồi bé. Chị đã đi thử để bà có thể yên tâm chèo theo.”','Dấu vết đã nối liền');
+    bacButton('Tìm tiếp dưới dòng chữ',revealSanTrong);
   }));
 }

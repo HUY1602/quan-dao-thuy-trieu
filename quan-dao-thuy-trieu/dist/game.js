@@ -72,7 +72,7 @@ function steer(end,id=null){
 function seaMenu(){
   $("navLabel").textContent="Đi tới";
   $("ports").replaceChildren(new Option("Chọn đảo…","-1"));
-  harbors.forEach((p,i)=>$("ports").add(new Option(p.name+(i===6&&knowsBacCho?" · Manh mối mới":i===5&&knowsTroiDuoiChan?" · Manh mối mới":i===4&&knowsTuiAo?" · Manh mối mới":i===3&&knowsConChanDai?" · Manh mối mới":i===2&&knowsHangHat?" · Bà cụ chỉ đường":""),i)));
+  harbors.forEach((p,i)=>$("ports").add(new Option(p.name+(i===7&&knowsSanTrong?" · Manh mối mới":i===6&&knowsBacCho?" · Manh mối mới":i===5&&knowsTroiDuoiChan?" · Manh mối mới":i===4&&knowsTuiAo?" · Manh mối mới":i===3&&knowsConChanDai?" · Manh mối mới":i===2&&knowsHangHat?" · Bà cụ chỉ đường":""),i)));
 }
 seaMenu();
 $("ports").onchange=e=>{
