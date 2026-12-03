@@ -69,6 +69,7 @@ function displayShore(){
   if(docked===3)displayShiftingSand();
   if(docked===4)displayPocket();
   if(docked===5)displaySkyIsland();
+  if(docked===1&&solved.has(7))$("story").textContent=endingSeen?"Ngọn đèn vẫn sáng bên hải đồ. Tới bên bà để nghe lại câu chuyện, hoặc lên xuồng tiếp tục khám phá.":"Hai bà cháu đã về bến. Tới bên bà cụ để cùng nhìn lại hành trình.";
 }
 function walkable(x,y){
   if(docked===4&&insidePocket)return pocketWalkable(x,y);
@@ -300,6 +301,7 @@ document.getElementById("closeCard").onclick=closeShoreCard;
 
 
 function talkGrandmother(){
+  if(solved.has(7)){openHomecoming();return}
   if(knowsBacCho){inviteGrandmother();return}
   if(solved.has(4)){tellGrandmotherAboutLake();return}
   if(saplingSketched){talkAboutSapling();return}

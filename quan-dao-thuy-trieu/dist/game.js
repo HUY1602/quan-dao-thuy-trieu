@@ -57,7 +57,7 @@ function display(){
   $("ports").value=destination??docked;
   $("status").textContent=a?"Đã cập bến":destination!==null?"Đang chèo tới":"Đang trên biển";
   $("place").textContent=a?a[0]:destination!==null?harbors[destination].name:"Vùng nước mở";
-  $("story").textContent=a?(docked===1&&knowsTroiDuoiChan?"Bà đã chỉ đường tới Đảo Trời Dưới Chân. Mở Manh mối của bà để xem lại.":docked===1&&solved.has(4)?"Hãy lên bờ kể cho bà về lời nhắn trong hồ kín.":docked===1&&knowsTuiAo?"Bà đã chỉ đường tới Hòn Túi Áo. Mở Manh mối của bà để xem lại.":docked===1&&saplingSketched?"Bà đang ngồi bên bến. Mang bản vẽ cây bàng non tới cho bà xem.":docked===1&&knowsConChanDai?"Bà đã chỉ đường tới Cồn Chân Dài. Mở Manh mối của bà để xem lại.":docked===1&&knowsHangHat?"Bà đã chỉ đường tới Đảo Hang Hát. Chọn đảo ấy trong mục Đi tới để tiếp tục.":solved.has(docked)?a[8]:a[4]):"Chọn điểm đến trên hải đồ hoặc tự điều khiển mái chèo.";
+  $("story").textContent=a?(docked===1&&solved.has(7)?(endingSeen?"Ngọn đèn bên hải đồ vẫn chờ người trở về.":"Đã về Bến Một Đốm. Lên bờ nói chuyện với bà để cùng nhìn lại hành trình."):docked===1&&knowsTroiDuoiChan?"Bà đã chỉ đường tới Đảo Trời Dưới Chân. Mở Manh mối của bà để xem lại.":docked===1&&solved.has(4)?"Hãy lên bờ kể cho bà về lời nhắn trong hồ kín.":docked===1&&knowsTuiAo?"Bà đã chỉ đường tới Hòn Túi Áo. Mở Manh mối của bà để xem lại.":docked===1&&saplingSketched?"Bà đang ngồi bên bến. Mang bản vẽ cây bàng non tới cho bà xem.":docked===1&&knowsConChanDai?"Bà đã chỉ đường tới Cồn Chân Dài. Mở Manh mối của bà để xem lại.":docked===1&&knowsHangHat?"Bà đã chỉ đường tới Đảo Hang Hát. Chọn đảo ấy trong mục Đi tới để tiếp tục.":solved.has(docked)?a[8]:a[4]):"Chọn điểm đến trên hải đồ hoặc tự điều khiển mái chèo.";
   $("act").hidden=!a;
   if(a)$("act").textContent="Lên bờ";
   $("count").textContent=solved.size+" / 8 bí ẩn";
@@ -199,6 +199,7 @@ function draw(){
     ctx.strokeText(h.name,h.x,h.y+91);ctx.fillText(h.name,h.x,h.y+91);
   }
   ctx.save();paintRower(ctx,boat.x,boat.y,boat.heading,boat.phase,Math.min(1,Math.hypot(boat.vx,boat.vy)/145),clock);ctx.restore();
+  if(grandmotherAboard){ctx.save();const x=boat.x-20*Math.cos(boat.heading),y=boat.y-20*Math.sin(boat.heading);ctx.translate(x,y);ctx.scale(.45,.45);paintGrandmother(ctx,0,0,clock);ctx.restore()}
 }
 function frame(now){
   const dt=last?Math.min((now-last)/1000,.045):0;last=now;clock+=dt;

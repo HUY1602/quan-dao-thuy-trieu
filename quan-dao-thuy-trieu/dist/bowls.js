@@ -4,7 +4,7 @@ const conClue="Từ Đảo Hang Hát, chèo vòng qua mũi bắc. Tìm hai trụ
 function updateJourneyNotes(){
   const note=$("routeNote");
   note.hidden=!(knowsHangHat||knowsConChanDai||saplingSketched||knowsTuiAo||knowsTroiDuoiChan||knowsBacCho);
-  const text=solved.has(7)?"Hải đồ đã hoàn thiện — Hai bà cháu đã ghi ngưỡng đá, vệt hà và lối trở về ở Đảo Sân Trong.":knowsSanTrong?sanTrongClue:knowsBacCho?"Hòn Bậc Chờ — "+bacChoClue:
+  const text=endingSeen?"Hai bà cháu đã trở về Bến Một Đốm. Ngọn đèn bên hải đồ chờ những người chèo sau.":solved.has(7)?"Cùng bà chèo về Bến Một Đốm, lên bờ và nói chuyện với bà để nhìn lại hành trình.":knowsSanTrong?sanTrongClue:knowsBacCho?"Hòn Bậc Chờ — "+bacChoClue:
     knowsTroiDuoiChan?"Đảo Trời Dưới Chân — "+troiDuoiChanClue:
     knowsTuiAo?"Hòn Túi Áo — "+tuiAoClue:
     saplingSketched?"Hải đồ có cây bàng non — Cậu đã vẽ cây ở bờ đông Cồn Chân Dài. Mang bản vẽ về cho bà cụ ở Bến Một Đốm.":

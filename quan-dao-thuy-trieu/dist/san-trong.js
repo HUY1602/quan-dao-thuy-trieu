@@ -17,11 +17,12 @@ function interactSanTrong(i){
   if(i===4){showCard('Bà bên những nét vẽ cũ',solved.has(7)?'“Chị để chỗ này cho bà. Bây giờ có cả nét vẽ của cháu nữa. Người chèo sau sẽ tìm được đường về.”':'“Hai nét mái chèo này là dấu hai chị em bà. Cháu xem chị đã khắc gì cạnh chúng nhé.”','Trò chuyện với bà');return}
   if(i===0){foundClues[7].add(0);showCard('Mực nước để trở về','Vỏ hà chạy ngang hai vòng dây phía trong ngưỡng. Cậu đo lại: chỉ khi nước lên tới vệt hà, đáy xuồng mới vượt được sống đá.','Ghi nhận lối vào');return}
   if(i===1){foundClues[7].add(1);showCard('Dấu vết cuối của chị','Dưới hai mái chèo khắc chéo là dòng chữ: “Chị đi trước để thử đường em vẽ. Nếu em tới đây, hãy vẽ tiếp. Luôn chừa một lối cho người trở về.” Bà nhận ra dấu mái chèo nhỏ của mình nằm bên nét của chị.','Lời nhắn ở sân');return}
-  if(solved.has(7)){showCard('Hải đồ của những người trở về','Nét vẽ mới ghi rõ ngưỡng đá và vệt hà. Bên cạnh dấu hai chị em có thêm chiếc xuồng nhỏ của cậu. Bà ngồi đọc lại lời chị, còn ngoài sân nước vẫn đưa những chiếc lá về bến.','Hành trình đã hoàn thành');return}
+  if(solved.has(7)){showCard('Hải đồ của những người trở về','Nét vẽ mới ghi rõ ngưỡng đá và vệt hà. Bên cạnh dấu hai chị em có thêm chiếc xuồng nhỏ của cậu. Bà ngồi đọc lại lời chị, còn ngoài sân nước vẫn đưa những chiếc lá về bến.','Hải đồ đã hoàn thiện');bacButton('Cùng bà chèo về Bến Một Đốm',returnToOneLight);return}
   if(foundClues[7].size<2){showCard('Khoảng trống trên bàn đá','Hãy xem hai vòng dây ở ngưỡng và nét khắc hai chị em. Cậu cần biết cả đường vào lẫn lời chị nhắn để vẽ tiếp.','Bàn hải đồ chung');return}
   showCard('Vẽ tiếp phần chị chừa lại','Bà đặt bản chép cạnh hải đồ chung. Hãy chọn thông tin cần khắc để người sau cũng vào được sân.','Hoàn thiện hải đồ');
   ['Vẽ ngưỡng đá và đánh dấu nước phải chạm vệt hà','Chỉ vẽ đường thẳng từ Hòn Bậc Chờ tới sân','Vẽ mép nước lúc triều thấp'].forEach((label,j)=>bacButton(label,()=>{
     if(j){$('cardText').textContent='Người chèo sau còn cần biết khi nào xuồng đủ nước để vượt ngưỡng. Hãy dùng vệt hà đã quan sát.';return}
-    solved.add(7);updateJourneyNotes();showCard('Một lối cho người trở về','Cậu khắc ngưỡng đá, nối đường từ Hòn Bậc Chờ rồi đánh dấu vệt hà. Bà thêm mái chèo nhỏ cạnh dấu của chị: “Em đã tới. Có cháu đi cùng.” Hải đồ chung giờ có đường về do chính hai bà cháu kiểm tra.','Hành trình đã hoàn thành');
+    solved.add(7);updateJourneyNotes();showCard('Một lối cho người trở về','Cậu khắc ngưỡng đá, nối đường từ Hòn Bậc Chờ rồi đánh dấu vệt hà. Bà thêm mái chèo nhỏ cạnh dấu của chị: “Em đã tới. Có cháu đi cùng.” Hải đồ chung giờ có đường về do chính hai bà cháu kiểm tra.','Hải đồ đã hoàn thiện');
+    bacButton('Cùng bà chèo về Bến Một Đốm',returnToOneLight);
   }));
 }
