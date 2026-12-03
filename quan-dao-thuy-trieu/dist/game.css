@@ -1,0 +1,31 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;font-family:"Segoe UI",sans-serif;color:#f8f3de;background:#112f34}
+body{margin:0}header,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:14px clamp(16px,4vw,68px)}
+header{min-height:70px;background:#103438;border-bottom:2px solid #c5a75f}.brand,.destination,.gauges,.actions{display:flex;align-items:center;gap:12px}
+.mark{color:#f3ca77;font-size:37px}h1,h2{font-family:Georgia,"Times New Roman",serif;margin:0;font-weight:normal}h1{font-size:clamp(21px,2.7vw,37px)}h2{font-size:clamp(23px,2.5vw,32px)}
+.destination{color:#dbd7bc;font-size:14px}button,select{font:inherit;border-radius:7px;padding:.7em .95em;cursor:pointer}
+select,.secondary{background:#173e42;color:#f7efd7;border:1px solid #74928a}
+button{background:#f2cf87;color:#183a3c;border:1px solid #e2bb72;font-weight:650}button:hover,select:hover{filter:brightness(1.12)}:focus-visible{outline:3px solid #e99455;outline-offset:2px}
+#sea{position:relative;height:calc(100svh - 220px);min-height:360px;overflow:hidden;background:#3e989b}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.gauges,.compass,.mapHelp{position:absolute;pointer-events:none}
+.gauges{top:16px;left:clamp(14px,3vw,48px);gap:0;background:#103d43eb;border:1px solid #c3d6b97a;border-radius:30px;padding:7px 14px;color:#eff4d7;font-size:14px}.gauges span+span{border-left:1px solid #83a59a;padding-left:12px;margin-left:12px}
+.compass{right:3%;top:16px;color:#fff4d7;text-shadow:0 1px 4px #184e55;text-align:center;line-height:1.1;letter-spacing:.1em}.mapHelp{bottom:12px;left:3%;padding:5px 12px;background:#12464bd4;border-radius:20px;font-size:14px}
+footer{min-height:146px;background:#123437;border-top:2px solid #d8c388}.location{max-width:740px}.location small{display:block;letter-spacing:.12em;text-transform:uppercase;color:#e9c377;font-size:12px;margin-bottom:4px}.location p{margin:.3em 0;color:#d3e2d6;line-height:1.45}.actions{flex-wrap:wrap;justify-content:flex-end}button[hidden]{display:none}.joystick{display:none}
+@media(pointer:coarse){.mapHelp{display:none}.joystick{display:grid;place-items:center;position:absolute;left:18px;bottom:18px;width:84px;height:84px;border:2px solid #ffffe099;background:#1b4a5488;border-radius:100%;touch-action:none}.joystick i{width:34px;height:34px;border-radius:100%;background:#ffe2accc;pointer-events:none}}
+@media(max-width:680px){header,footer{padding:10px 14px;gap:8px}.destination{font-size:0}.destination select{font-size:14px;width:135px}.mark{display:none}footer{align-items:flex-start;flex-direction:column}.actions{justify-content:flex-start;font-size:14px}#sea{height:calc(100svh - 238px);min-height:300px}.gauges{font-size:12px}}
+.zoom{position:absolute;right:3%;bottom:16px;display:flex;gap:5px}.zoom button{width:38px;height:38px;padding:0;font-size:23px;background:#143d42e6;color:#fff0ca;border:1px solid #b3c8ae}
+h1,h2{font-family:"Segoe UI",sans-serif;font-weight:600;letter-spacing:-.025em}
+.shore-card{position:absolute;z-index:3;top:55px;right:clamp(12px,3vw,48px);width:min(320px,calc(100% - 24px));max-height:calc(100% - 65px);overflow:auto;color:#203d39;background:#fff4dc;border:1px solid #dbc89e;border-radius:12px;box-shadow:0 12px 30px #113c4155;padding:16px 18px}
+.shore-card h3{margin:3px 0;font-size:21px}.shore-card p{margin:8px 0;line-height:1.5}.card-top{display:flex;align-items:center;justify-content:space-between}.card-top small{text-transform:uppercase;letter-spacing:.1em;color:#526859}.card-top button{background:none;border:0;font-size:24px;height:30px;padding:0 5px;color:#294d43}#cardChoices{display:grid;gap:6px}#cardChoices button{text-align:left;font-weight:600;background:#e7edda;border:1px solid #adbd9f}.walking .zoom{display:none}.walking canvas{cursor:pointer}.walking #act:disabled{display:none}
+@media(max-width:680px){.shore-card{top:auto;bottom:8px;left:12px;right:12px;width:auto;max-height:80%;padding:12px 15px}.walking .mapHelp{display:none}.shore-card h3{font-size:18px}}
+
+#routeNote{position:relative;max-width:280px;font-size:14px}#routeNote summary{cursor:pointer;padding:10px;border:1px solid #8ca89d;border-radius:7px}#routeNote p{position:absolute;bottom:35px;right:0;width:260px;padding:15px;background:#fff4dc;color:#203d39;line-height:1.5;border-radius:9px;box-shadow:0 5px 20px #102e3a55;z-index:5}
+
+.sound-toggle{position:absolute;right:14px;top:62px;font-size:14px;background:#173e42dd;color:#fff4d6;z-index:2}
+.bowl-instruments{display:flex;gap:8px;justify-content:space-between;padding:10px 0}.bowl-key{display:flex;flex:1;flex-direction:column;align-items:center;gap:14px;min-height:95px;justify-content:center;padding:10px 4px!important;font-size:14px}.cup-shape{display:block;position:relative;width:48px;height:23px;border-radius:4px 4px 24px 24px;background:#dfc397;box-shadow:inset 0 -3px 0 #bda17e}.cup-shape:before{content:"";position:absolute;top:-6px;left:0;width:100%;height:12px;border:2px solid #a78c66;border-radius:50%;background:#fff3ce}.bowl-key:nth-child(2) .cup-shape{width:40px}.bowl-key:nth-child(3) .cup-shape{width:33px}.bowl-progress{min-height:42px;margin-bottom:0!important;font-size:14px}
+.shore-card.map-puzzle{width:min(650px,calc(100% - 24px));max-height:calc(100% - 65px)}#sandChart{height:auto;aspect-ratio:600/340;width:100%;border-radius:7px;border:1px solid #90a691;touch-action:none;cursor:grab}#sandChart:active{cursor:grabbing}.chart-legend{font-size:14px;margin:0!important}.chart-rotation{display:flex;align-items:center;gap:10px;font-size:14px}.chart-rotation input{min-width:50px;flex:1}.chart-rotation output{min-width:35px}#chartFeedback:empty{display:none}
+@media(max-width:680px){.shore-card.map-puzzle{max-height:calc(100% - 16px)}.map-puzzle #cardText{font-size:14px}.chart-rotation{flex-wrap:wrap;gap:5px}}
+
+.map-puzzle .card-top{position:sticky;top:-16px;background:#fff4dc;z-index:1;padding-bottom:5px}#sandChart{max-width:500px;margin-inline:auto}.map-puzzle #closeCard{flex-shrink:0}
+#reflectedChart{height:auto;width:100%;max-width:500px;margin:auto;border-radius:8px;touch-action:manipulation}#reflectionMark{width:100%;font-size:15px}#reflectionDetail:empty{display:none}
